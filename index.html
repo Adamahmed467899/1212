@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/12 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;800&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#ff4d8d;--p2:#ffb3d1;--bg:#12000a;--card:rgba(255,255,255,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(circle at 50% 0%,#3a0020,var(--bg) 70%);color:#fff;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle,#4a0028,#12000a);transition:opacity 1s,visibility 1s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro .date{font-family:'Reem Kufi';font-size:clamp(60px,18vw,120px);color:var(--p);text-shadow:0 0 30px var(--p);animation:pulse 1.6s infinite}
+#intro p{margin:14px 0 28px;font-size:18px;color:var(--p2)}
+button{font-family:inherit;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff4d8d,#ff7ab0);padding:14px 34px;border-radius:50px;font-size:18px;font-weight:800;box-shadow:0 0 25px rgba(255,77,141,.6);transition:transform .2s}
+button:active{transform:scale(.93)}
+@keyframes pulse{50%{transform:scale(1.08)}}
+main{position:relative;z-index:2;max-width:720px;margin:auto;padding:0 18px 80px}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(40px);transition:all 1.1s}
+section.show{opacity:1;transform:none}
+.hero{min-height:100vh;text-align:center;align-items:center}
+h1{font-family:'Reem Kufi';font-size:clamp(34px,9vw,60px);color:var(--p2);text-shadow:0 0 25px var(--p)}
+h2{font-size:26px;color:var(--p);margin-bottom:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:24px;padding:26px 22px;line-height:2.1;font-size:18px;font-weight:300}
+.card b{color:var(--p2);font-weight:800}
+.sub{margin-top:12px;color:var(--p2);font-size:17px}
+.arrow{margin-top:40px;font-size:30px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(12px)}}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.reason{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;min-height:90px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:.4s}
+.reason.open{background:linear-gradient(135deg,#ff4d8d,#c2185b);transform:rotate(-2deg) scale(1.03)}
+.center{text-align:center}
+#counter{font-family:'Reem Kufi';font-size:34px;color:var(--p);margin:14px 0}
+#secret{display:none;margin-top:20px}
+.final{text-align:center}
+.final .big{font-size:clamp(28px,8vw,48px);font-family:'Reem Kufi';color:var(--p);text-shadow:0 0 30px var(--p);line-height:1.7}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="intro">
+  <div class="date">12/12</div>
+  <p>في حاجة مستنياكي النهاردة يا <span class="nm"></span> 💌</p>
+  <button id="open">افتحي رسالتي ❤️</button>
+</div>
+
+<main>
+  <section class="hero">
+    <h1>بحبك اوي يا <span class="nm"></span> 💖</h1>
+    <p class="sub">12/12 — كلام من قلبي ليكي</p>
+    <div class="arrow">⬇</div>
+  </section>
+
+  <section>
+    <h2>مش عارف ابدأ منين 🌹</h2>
+    <div class="card">
+      انا بحبك اوي بجد، ومش عارف ابدا كلامي منين والله، <b>بس انا بحبك اوي.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2>دخلتي حياتي فجأة ✨</h2>
+    <div class="card">
+      انتي دخلتي حياتي فجأة وبقيتي <b>احسن حاجة فيها كلها.</b><br>
+      انتي بجد انسانة جميلة اوي، وانا بحبك موت وبعشقك بالذات 😁😉
+    </div>
+  </section>
+
+  <section>
+    <h2>اضغطي واكتشفي 💞</h2>
+    <p class="sub" style="margin-bottom:14px">كل مربع فيه حاجة عنك في قلبي</p>
+    <div class="reasons" id="reasons"></div>
+  </section>
+
+  <section>
+    <h2>معاكي انتي بس 🕰️</h2>
+    <div class="card">
+      بحب اعمل معاكي <b>كل حاجة</b>،<br>
+      وبحب اشاركك تفاصيل يومي،<br>
+      وبحب اتكلم معاكي طول وقتي.<br>
+      وانتي الشخص اللي <b>مستحيل ازعل منه ابدا.</b>
+    </div>
+    <div class="center">
+      <div id="counter">12 / 12</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>وعد مني ليكي 🤍</h2>
+    <div class="card">
+      اوعدك هفضل جنبك على طول،<br>
+      واعملك اللي انتي عايزاه،<br>
+      وهفضل احبك وهفضل <b>سندك وجنبك</b> يا روح قلبي.
+    </div>
+  </section>
+
+  <section class="center">
+    <h2>في حاجة اخيرة... 🎁</h2>
+    <p class="sub">اضغطي على الزرار ده</p>
+    <div style="margin-top:20px"><button id="reveal">آخر مفاجأة 💝</button></div>
+    <div class="card" id="secret">
+      انتي <b>روح قلبي</b> و<b>نور عيني</b> و<b>حياتي كلها</b> 💖<br>
+      بجد بموت فيكي يا <span class="nm"></span>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="big">بحبك اوي اوي<br>وهفضل جنبك على طول ❤️</div>
+    <p class="sub">12/12 — من قلبي ليكي</p>
+    <div style="margin-top:24px"><button id="burst">ابعتلك قلوب 💗</button></div>
+  </section>
+</main>
+
+<script>
+// ✏️ غيّر الاسم هنا
+const NAME = "حبيبتي";
+document.querySelectorAll('.nm').forEach(e => e.textContent = NAME);
+
+const reasons = [
+  "روح قلبي","نور عيني","حياتي كلها","احسن حاجة فيها",
+  "انسانة جميلة اوي","بعشقك بالذات","مستحيل ازعل منك","بشاركك تفاصيل يومي",
+  "بتكلم معاكي طول وقتي","هفضل جنبك","هفضل سندك","بموت فيكي"
+];
+const box = document.getElementById('reasons');
+reasons.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='reason'; d.textContent='💗 '+(i+1);
+  d.onclick=()=>{ d.classList.toggle('open'); d.textContent = d.classList.contains('open') ? t : '💗 '+(i+1); boom(d.getBoundingClientRect().left+40, d.getBoundingClientRect().top+30, 8); };
+  box.appendChild(d);
+});
+
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+
+document.getElementById('open').onclick=()=>{
+  document.getElementById('intro').classList.add('hide');
+  boom(innerWidth/2, innerHeight/2, 40);
+};
+document.getElementById('reveal').onclick=e=>{
+  document.getElementById('secret').style.display='block';
+  e.target.style.display='none';
+  boom(innerWidth/2, innerHeight/2, 60);
+};
+document.getElementById('burst').onclick=()=>boom(innerWidth/2, innerHeight/2, 120);
+
+// hearts canvas
+const c=document.getElementById('c'),x=c.getContext('2d');
+function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
+let ps=[];
+function heart(px,py,s,col){x.save();x.translate(px,py);x.scale(s,s);x.fillStyle=col;x.beginPath();x.moveTo(0,-3);x.bezierCurveTo(-6,-10,-14,0,0,10);x.bezierCurveTo(14,0,6,-10,0,-3);x.fill();x.restore()}
+function boom(px,py,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*6;ps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,s:.5+Math.random()*1.2,l:1,g:.08})}}
+setInterval(()=>ps.push({x:Math.random()*c.width,y:c.height+20,vx:(Math.random()-.5)*.6,vy:-1-Math.random()*1.6,s:.5+Math.random()*1,l:1,g:0,slow:1}),350);
+(function loop(){
+  x.clearRect(0,0,c.width,c.height);
+  ps=ps.filter(p=>p.l>0&&p.y>-30);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.slow?.003:.012;x.globalAlpha=Math.max(p.l,0);heart(p.x,p.y,p.s,['#ff4d8d','#ff7ab0','#ffb3d1','#ff2e6e'][(p.s*10|0)%4])});
+  x.globalAlpha=1;requestAnimationFrame(loop)
+})();
+addEventListener('click',e=>boom(e.clientX,e.clientY,6));
+</script>
+</body>
+</html>
